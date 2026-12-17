@@ -30,9 +30,9 @@ User.onBlocked = function onBlocked(onHook) {
 };
 
 BlocksCollection.allow({
-    insert(userId, block) {
-        if (block.checkOwnership()) {
-            if (!block.isDuplicate()) {
+    async insert(userId, block) {
+        if (userId && block.checkOwnership()) {
+            if (!await block.isDuplicate()) {
                 return true;
             }
             throw new Meteor.Error('ExistingBlock', 'This user is already blocked by the current user');
@@ -44,10 +44,10 @@ BlocksCollection.allow({
     },
 });
 
-BlocksCollection.after.insert(function afterInsert(userId, document) {
-    onHooks.forEach((hook) => {
-        hook(userId, document.blockedUserId);
-    });
+BlocksCollection.after.insert(async function afterInsert(userId, document) {
+    for (const hook of onHooks) {
+        await hook(userId, document.blockedUserId);
+    }
 });
 
 export { Block, BlocksCollection };

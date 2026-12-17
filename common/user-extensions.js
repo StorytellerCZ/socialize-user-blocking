@@ -71,18 +71,18 @@ export default ({ Meteor, User, Block, BlocksCollection }) => {
         /**
          * Unblock a user that was previously blocked by their _id
          */
-        unblock() {
+        async unblock() {
             if (Meteor.isServer) {
                 return this.unblockAsync();
             }
             // find then remove because you must remove records by _id on client
             const block = BlocksCollection.findOne({ userId: Meteor.userId(), blockedUserId: this._id });
-            block && block.remove();
+            if (block) await block.remove();
         },
         async unblockAsync() {
             // find then remove because you must remove records by _id on client
             const block = await BlocksCollection.findOneAsync({ userId: Meteor.userId(), blockedUserId: this._id });
-            block && block.remove();
+            if (block) await block.remove();
         },
 
         /**
