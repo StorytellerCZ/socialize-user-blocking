@@ -64,12 +64,8 @@ export default ({ Meteor, User, Block, BlocksCollection }) => {
         /**
          * Block a user by their _id
          */
-        block() {
-            if (Meteor.isServer) {
-                new Block({ blockedUserId: this._id }).saveAsync();
-            } else {
-                new Block({ blockedUserId: this._id }).save();
-            }
+        async block() {
+            await new Block({ blockedUserId: this._id }).save();
         },
 
         /**
