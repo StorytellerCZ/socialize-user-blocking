@@ -91,7 +91,7 @@ export default ({ Meteor, User, Block, BlocksCollection }) => {
          * @returns {Mongo.Cursor} A cursor which when iterated over returns Block instances
          */
         blocks(options = {}) {
-            return BlocksCollection.find({ blockedUserId: this._id }, options);
+            return BlocksCollection.find({ userId: this._id }, options);
         },
 
         /**
@@ -100,7 +100,7 @@ export default ({ Meteor, User, Block, BlocksCollection }) => {
          * @returns {Mongo.Cursor} A cursor which when iterated over returns Block instances
          */
         blockedBys(options = {}) {
-            return BlocksCollection.find({ userId: this._id }, options);
+            return BlocksCollection.find({ blockedUserId: this._id }, options);
         },
 
         /**
